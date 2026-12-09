@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | 〇〇農園 産直ストア</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <span class="logo">🌾 〇〇農園 産直ストア</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="legal-box">
+      <h1 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 8px;">お問い合わせ</h1>
+      <p style="font-size: 0.9rem; color: var(--gray); margin-bottom: 20px;">
+        商品や配送に関するご質問など、お気軽にお問い合わせください。
+      </p>
+
+      <div class="form-group">
+        <label for="contactName">お名前</label>
+        <input type="text" id="contactName" placeholder="例：山田 太郎">
+      </div>
+
+      <div class="form-group">
+        <label for="contactEmail">メールアドレス</label>
+        <input type="email" id="contactEmail" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="contactType">お問い合わせ種別</label>
+        <select id="contactType">
+          <option value="商品について">商品・精米方法について</option>
+          <option value="配送について">配送エリア・お届け日について</option>
+          <option value="注文後の変更・キャンセル">注文後の変更・不具合について</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="contactBody">お問い合わせ内容</label>
+        <textarea id="contactBody" rows="5" placeholder="ご自由にご記入ください"></textarea>
+      </div>
+
+      <button class="add-cart-btn" onclick="alert('お問い合わせを送信しました（デモ動作）'); window.close();">送信する</button>
+    </div>
+  </div>
+
+</body>
+</html>
+    

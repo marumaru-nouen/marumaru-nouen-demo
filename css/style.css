@@ -1,0 +1,230 @@
+/* ==========================================================================
+   1. 共通設定（カラー・フォント・基本の枠組み）
+   ========================================================================== */
+:root {
+  --primary: #2e5a36;        /* 🌲 農園らしい深い緑 */
+  --primary-light: #437c4d;
+  --accent: #d97706;         /* 🌾 黄金色・オレンジ（送信ボタン正解色） */
+  --bg: #faf9f5;             /* 温かみのある薄ベージュ背景 */
+  --text: #333333;
+  --gray: #666666;
+  --border: #e0ddd5;         /* 💡 2枚目見本の、内側フォームを囲む繊細な薄グレー線 */
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. ヘッダー・フッター・共通コンテナ
+   ========================================================================== */
+.notice-bar {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  font-weight: bold;
+}
+
+header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 order;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 💡 黄緑色にバグっていた大外のコンテナは、背景を透明にして枠線や影を完全に消去します */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-top: 40px;
+  width: 100%;
+}
+
+.footer-links { margin-bottom: 12px; }
+.footer-links a { color: var(--gray); margin: 0 10px; text-decoration: none; }
+
+/* ==========================================================================
+   3. 【2枚目イメージ100%再現】下層ページ内側フォーム専用デザイン
+   ========================================================================== */
+
+/* 💡 1枚目の検証画面に映っている「.legal-box」や「.contact-box」だけを、2枚目の美しい白いカード型枠に指定します */
+.legal-box, .contact-box, .privacy-box, .legal-page,
+div[class*="-box"] {
+  max-width: 720px !important; /* 2枚目のスマートな横幅に調整 */
+  margin: 20px auto !important;
+  padding: 40px 32px !important; 
+  background-color: var(--white) !important; /* 💡 2枚目通りの綺麗な白カード */
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important; /* 💡 2枚目通りの極薄グレーの繊細な囲み線 */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02) !important; /* ほんのり上品な影 */
+  text-align: left !important;
+}
+
+/* ページ大見出し（h1）の装飾 */
+.legal-box h1, .contact-box h1, .privacy-box h1, div[class*="-box"] h1 {
+  font-size: 1.8rem !important;
+  color: var(--primary) !important;
+  margin-bottom: 24px !important;
+  border-bottom: 2px solid var(--accent) !important;
+  padding-bottom: 8px !important;
+  text-align: left !important;
+}
+
+/* プライバシーポリシーの各章見出し（左側のオレンジ縦線） */
+.legal-box h2, .privacy-box h2, div[class*="-box"] h2 {
+  font-size: 1.2rem !important;
+  color: var(--text) !important;
+  border-left: 4px solid var(--accent) !important; /* オレンジの縦線 */
+  padding-left: 10px !important;
+  margin-top: 24px !important;
+  margin-bottom: 12px !important;
+  text-align: left !important;
+}
+
+/* お問い合わせフォーム内のレイアウト調整 */
+form {
+  width: 100% !important;
+  display: block !important;
+  text-align: left !important;
+}
+
+form label {
+  display: block !important;
+  font-weight: bold !important;
+  margin-top: 16px !important;
+  margin-bottom: 8px !important;
+  font-size: 0.95rem !important;
+}
+
+/* 入力欄（テキスト、メール、セレクト、テキストエリア）のサイズ */
+input[type="text"], input[type="email"], select, textarea {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  font-size: 1rem !important;
+  background-color: var(--white) !important; 
+  margin-bottom: 16px !important;
+  box-sizing: border-box !important;
+}
+
+textarea {
+  min-height: 140px !important;
+  resize: vertical !important;
+}
+
+/* 特定商取引法のテーブル（.legal-table）設定 */
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+  margin-bottom: 32px;
+}
+
+.legal-table th, .legal-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.legal-table th {
+  background-color: var(--bg);
+  color: var(--primary);
+  width: 25%;
+  font-weight: bold;
+}
+
+.legal-table td {
+  color: var(--text);
+  background-color: var(--white);
+}
+
+/* 「この画面を閉じる」ボタン（通常の下層ボタン：緑色） */
+.legal-box button, .legal-box .btn, .privacy-box button, .privacy-box .btn {
+  display: block !important;
+  width: 240px !important;
+  margin: 32px auto 0 !important;
+  background-color: var(--primary) !important;
+  color: var(--white) !important;
+  padding: 12px 24px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-size: 1rem !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s !important;
+}
+
+/* 💡 【2枚目イメージ完全固定】お問い合わせ画面の「送信する」ボタン */
+/* 白いカードの内側の一番下で、横幅100%ぴったりに広がる鮮やかなオレンジ色です */
+.legal-box button[type="submit"], .contact-box button, div[class*="-box"] button {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  display: block !important;
+  max-width: 100% !important;
+  margin: 32px auto 0 !important;
+  background-color: var(--accent) !important; /* 💡 2枚目通りの黄金オレンジ色に完全固定 */
+  color: var(--white) !important;
+  padding: 14px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-size: 1.1rem !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  transition: opacity 0.2s !important;
+}
+
+.legal-box button[type="submit"]:hover, .contact-box button:hover, div[class*="-box"] button:hover { 
+  opacity: 0.9 !important;
+}

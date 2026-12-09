@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【生産者様専用】注文・出荷管理画面 | 〇〇農園</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="admin-header">
+    <div class="admin-header-inner">
+      <div>
+        <strong>🌾 〇〇農園 出荷管理システム</strong>
+        <span class="admin-badge">生産者様専用画面</span>
+      </div>
+      <div>
+        <a href="index.html" target="_blank" class="shop-link">▶ 購入者向け販売ページを開く</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <!-- 進捗サマリー（企画書の月間目標200箱ベース） -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">未発送（要梱包・出荷）</div>
+        <div class="kpi-value" id="kpiUnshipped" style="color: var(--accent);">0 件</div>
+        <div class="kpi-sub" id="kpiUnshippedBoxes">計 0 箱（5kg/箱）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">今月の累計出荷数（目標 200箱）</div>
+        <div class="kpi-value" id="kpiTotalBoxes">0 箱</div>
+        <div class="kpi-sub" id="kpiProgress">目標達成率：0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">精米内訳（未発送分）</div>
+        <div class="kpi-value" id="kpiRiceBreakdown" style="font-size: 1.05rem; line-height: 1.5; margin-top: 4px;">
+          白米：0箱 / 玄米：0箱 / 無洗米：0箱
+        </div>
+      </div>
+    </div>
+
+    <!-- ツールバー -->
+    <div class="toolbar">
+      <div class="filter-btns">
+        <button class="filter-btn active" onclick="setFilter('all', this)">すべて表示</button>
+        <button class="filter-btn" onclick="setFilter('未発送', this)">未発送のみ</button>
+        <button class="filter-btn" onclick="setFilter('発送済', this)">発送済のみ</button>
+      </div>
+      <div>
+        <button class="csv-btn" onclick="downloadCSV()">📥 送り状用CSV出力（ヤマト/佐川連携想定）</button>
+        <button class="csv-btn" style="background:#9ca3af; margin-left:6px;" onclick="resetDemoData()">デモデータ初期化</button>
+      </div>
+    </div>
+
+    <!-- 注文一覧テーブル -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>注文日時 / ID</th>
+            <th>ステータス</th>
+            <th>精米方法・数量</th>
+            <th>お届け先（東京・神奈川）</th>
+            <th>出荷操作</th>
+          </tr>
+        </thead>
+        <tbody id="orderTableBody">
+          <!-- JSで自動生成 -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="role-note">
+      <strong>【運用フローのご案内】</strong><br>
+      ・サイト保守・集客（SNS/LINE）・決済処理は <strong>株式会社ジョイプランニング</strong> にて管理しています。<br>
+      ・農園様では「未発送」の注文を確認し、精米・箱詰め・発送後、右側の<strong>「発送完了にする」</strong>ボタンを押してください（押下すると購入者様へ自動で発送完了メール・LINE通知が送信される想定です）。
+    </div>
+  </div>
+
+  <!-- 外部のJavaScriptファイルを読み込む1行を追加 -->
+  <script src="cart.js"></script>
+</body>
+</html>
+

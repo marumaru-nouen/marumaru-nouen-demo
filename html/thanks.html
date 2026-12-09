@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご注文ありがとうございます | 〇〇農園 産直ストア</title>
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/thanks.css">
+</head>
+<body class="thanks-body">
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">🌾 〇〇農園 産直ストア</a>
+    </div>
+  </header>
+
+  <div class="thanks-main-content">
+
+    <div class="container">
+      <div class="thanks-box">
+        <div class="check-icon">✓</div>
+        <h1 style="color: var(--primary); font-size: 1.6rem; margin-bottom: 8px;">ご注文ありがとうございます！</h1>
+        <p style="color: var(--gray); font-size: 0.95rem;">
+          ご注文を受け付けました。農園にて精米・梱包の準備を進め、<br>
+          通常3〜5営業日以内に発送いたします。
+        </p>
+
+        <!-- 公式SNS連携エリア（LINE ＋ Instagram） -->
+        <div class="sns-campaign-card">
+          <h2 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 8px;">
+            公式アカウント登録で次回お得にお買い物！
+          </h2>
+          <p style="font-size: 0.9rem; color: #555;">
+            発送通知の受け取りや、農園の最新情報は公式LINE・Instagramでお届けしています。
+          </p>
+
+          <div class="sns-grid">
+    
+            <!-- 左側：LINEカード -->
+            <div class="sns-card border-line">
+              <span class="badge-line">公式LINE 限定特典</span>
+              <h3>次回使える「300円OFFクーポン」配布中</h3>
+              <p>発送通知・追跡番号のお知らせや、新米の先行予約をお届けします。</p>
+              <img src="../images/png/M_gainfriends_2dbarcodes_GW.png" alt="公式LINE友だち追加QRコード">
+              <p class="scan-text">📱 スマホで読み取り</p>
+              <a href="https://lin.ee/ujJrZKOi" class="btn-line" target="_blank">LINE友だち追加する</a>
+            </div>
+
+            <!-- 右側：Instagramカード -->
+            <div class="sns-card border-insta">
+              <span class="badge-insta">公式Instagram</span>
+              <h3>農園の栽培風景や美味しい食べ方を毎日発信！</h3>
+              <p>稲刈りの様子や限定セール情報をストーリーズでリアルタイム更新中。</p>
+              <img src="../images/png/terumasa.yoshida.0510_qr.png" alt="公式Instagram QRコード">
+              <p class="scan-text">📱 スマホで読み取り</p>
+              <a href="https://www.instagram.com/terumasa.yoshida.0510/" class="btn-insta" target="_blank">Instagramをフォローする</a>
+            </div>
+
+          </div>
+
+          <p style="font-size: 0.78rem; color: #666; margin-top: 14px;">
+            ※LINE友だち追加後、トーク画面にクーポンコードが自動送信されます
+          </p>
+        </div>
+
+        <!-- 注文内容の確認表示 -->
+        <div class="order-summary" id="orderSummaryBox">
+          <h3>ご注文内容（パイロット運用テスト）</h3>
+          <div id="orderDetails">読み込み中...</div>
+        </div>
+
+        <a href="index.html" class="back-top-btn">← トップページへ戻る</a>
+      </div>
+    </div>
+
+ </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="law.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a> |
+      <a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a> |
+      <a href="contact.html" target="_blank" rel="noopener">お問い合わせ</a>
+    </div>
+    <p>&copy; 2026 〇〇農園 / Powered by 株式会社ジョイプランニング（パイロット版デモ）</p>
+  </footer>
+
+  <!-- 外部のJavaScriptファイルを読み込む1行を追加 -->
+  <script src="../js/cart.js"></script>
+
+</body>
+</html>
