@@ -4,32 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【産直】こだわり農家のお米 オンラインストア（パイロット版）</title>
+  <!-- 💡 style.css（ヘッダー等の共通枠）と index.css（トップ専用）を正しく読み込みます -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/index.css">
-
 </head>
 <body>
 
+  <!-- 通知バー -->
   <div class="notice-bar">
     【テスト販売中】現在、東京都・神奈川県にお住まいの方限定で先行受付を行っております
   </div>
 
+  <!-- ヘッダー -->
   <header>
     <div class="header-inner">
       <a href="#" class="logo">🌾 〇〇農園 産直ストア</a>
-      <button class="cart-btn" onclick="openCart()">
-        🛒 カート <span class="cart-badge" id="cartCount">0</span>
-      </button>
+      <button class="cart-btn" id="header-cart-btn">🛒 カート <span class="cart-badge">0</span></button>
     </div>
   </header>
 
+  <!-- ヒーローエリア -->
   <section class="hero">
-    <span class="hero-tag">農家直送・精米したてをお届け</span>
+    <div class="hero-tag">農家直送・精米したてをお届け</div>
     <h1>毎日の食卓に、本物の美味しいお米を。</h1>
     <p>生産者から直接ご自宅へ。中間マージンを省き、収穫したての鮮度そのままに5kg単位でお届けします。</p>
   </section>
 
-  <div class="container">
+  <!-- メインコンテンツ -->
+  <main class="container">
+
+    <!-- 3つのこだわり -->
     <h2 class="section-title">〇〇農園 3つのこだわり</h2>
     <div class="features">
       <div class="feature-card">
@@ -49,39 +53,33 @@
       </div>
     </div>
 
+    <!-- 商品ラインナップ -->
     <h2 class="section-title">商品ラインナップ</h2>
     <div class="product-box">
-      <div>
-        <img src="images/png/publicdomainq-0084788xgfdzl.png" alt="こだわりのお米 5kg" class="product-img" style="object-fit: contain; background-color: #f8fafc; padding: 12px;">
+      <div class="product-left">
+        <img src="images/png/publicdomainq-0084788xgfdzl.png" alt="こだわりのお米 5kg" class="product-img">
         
+        <!-- A/Bテスト検証デモ切り替えパネル -->
         <div class="demo-control">
-          <strong>⚙️ 【企画検証用デモ切替】価格表示パターン：</strong>
-          <label>
-            <input type="radio" name="priceMode" value="included" checked onchange="updatePriceDisplay()">
-            パターンA：送料込み 4,500円（基本案）
-          </label>
-          <label>
-            <input type="radio" name="priceMode" value="separate" onchange="updatePriceDisplay()">
-            パターンB：送料別 3,500円＋送料1,200円（検討案）
-          </label>
+          <strong>⚙ 【企画検証用デモ切替】価格表示パターン：</strong>
+          <label><input type="radio" name="pattern-toggle" id="pattern-a" checked> パターンA：送料込み 4,500円（基本案）</label>
+          <label><input type="radio" name="pattern-toggle" id="pattern-b"> パターンB：送料別 3,500円＋送料1,200円（検討案）</label>
         </div>
       </div>
-
-      <div>
-        <span class="product-badge">東京・神奈川限定 パイロット販売</span>
+      
+      <div class="product-details">
+        <div class="product-badge">東京・神奈川限定 パイロット販売</div>
         <h3 class="product-title">【令和8年産】こだわり農家直送米（5kg）</h3>
-        <p style="margin-bottom: 16px; color: #555;">
-          甘みと粘りのバランスが絶妙な自信作です。まずはお試しいただきやすい5kg（1箱）サイズでご用意しました。
-        </p>
-
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 16px; text-align: left;">甘みと粘りのバランスが絶妙な自信作です。まずはお試しいただきやすい5kg（1箱）サイズでご用意しました。</p>
+        
         <div class="price-area">
-          <div class="price-main" id="displayPrice">4,500円 (税込)</div>
-          <div class="price-sub" id="displayShipping">※東京・神奈川への配送料無料（送料込み価格）</div>
+          <span class="price-main" id="product-price-display">4,500円 (税込)</span>
+          <div class="price-sub" id="product-price-subtext">※東京・神奈川への配送料無料（送料込み価格）</div>
         </div>
 
         <div class="form-group">
-          <label for="riceType">精米方法を選択</label>
-          <select id="riceType">
+          <label for="rice-type">精米方法を選択</label>
+          <select id="rice-type">
             <option value="白米（標準精米）">白米（標準精米）</option>
             <option value="玄米">玄米</option>
             <option value="無洗米">無洗米</option>
@@ -93,123 +91,106 @@
           <input type="number" id="quantity" value="1" min="1" max="10">
         </div>
 
-        <button class="add-cart-btn" id="add-to-cart-btn">カートに入れる</button>
+        <button type="button" class="add-cart-btn" id="add-to-cart-btn">カートに入れる</button>
       </div>
     </div>
 
-    <!-- 1. 生産者紹介セクション -->
+    <!-- 生産者紹介 -->
     <div class="section-block">
       <h2 class="section-title">私たちが育てています（生産者紹介）</h2>
       <div class="farmer-card">
         <div class="farmer-avatar">
-          <span>👨‍🌾</span>
-          〇〇農園 代表
+          <span class="avatar-emoji">👨‍🌾</span>
+          <span class="avatar-text">〇〇農園 代表</span>
         </div>
+
         <div class="farmer-info">
-          <span class="farmer-role">〇〇農園 3代目園主 / 〇〇 〇〇</span>
-          <h3>「炊きたての湯気まで美味しい」と笑顔になってほしいから。</h3>
-          <p>
-            私たちが大切にしているのは、土づくりと収穫後の徹底した温度管理、そして「発送直前の精米」です。
-            一般的な流通では精米から食卓に届くまで数週間かかることもありますが、産直ストアではご注文をいただいてから精米・箱詰めを行います。
-            まずは東京・神奈川エリアの皆様へ、農家直送ならではの瑞々しいお米の味をお届けします。
-          </p>
+          <h3>〇〇農園 3代目園主 / 〇〇 〇〇</h3>
+          <h4>「炊きたての湯気まで美味しい」と笑顔になってほしいから。</h4>
+          <p>私たちが大切にしているのは、土づくりと収穫後の徹底した温度管理、そして「発送直前の精米」です。 一般的な流通では精米から食卓に届くまで数週間かかることもありますが、産直ストアではご注文をいただいてから精米・箱詰めを行います。 まずは東京・神奈川エリアの皆様へ、農家直送ならではの瑞々しいお米の味をお届けします。</p>
         </div>
       </div>
     </div>
 
-    <!-- 2. お客様の声（口コミサンプル）セクション -->
+    <!-- ご購入者様の声 -->
     <div class="section-block">
       <h2 class="section-title">ご購入者様の声（先行モニターレビュー）</h2>
-      <div class="review-grid">
+      <div class="reviews-grid">
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <div class="review-title">冷めてもお弁当で甘みがしっかり！</div>
-          <p class="review-text">
-            袋を開けた瞬間のお米の香りとツヤに驚きました。毎日子どものお弁当におにぎりを作っていますが、冷めてもパサつかずもちもちで完食してきます。
-          </p>
-          <div class="review-author">東京都世田谷区 / 30代・ファミリー（白米5kg購入）</div>
+          <div class="stars">★★★★★</div>
+          <h4>冷めてもお弁当で甘みがしっかり！</h4>
+          <p>袋を開けた瞬間のお米の香りとツヤに驚しました。毎日子どものお弁当におにぎりを作っていますが、冷めてもパサつかずもちもちで完食してきます。</p>
+          <div class="review-meta">東京都世田谷区 / 30代・ファミリー（白米5kg購入）</div>
         </div>
-
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <div class="review-title">重いお米が玄関まで届き、LINE注文も楽</div>
-          <p class="review-text">
-            スーパーから5kgのお米を持って帰るのが大変でしたが、送料込みで自宅まで届けてくれるので助かっています。LINEから次回クーポンも届いたのでリピートします。
-          </p>
-          <div class="review-author">神奈川県横浜市 / 40代・共働き世帯（無洗米5kg購入）</div>
+          <div class="stars">★★★★★</div>
+          <h4>重いお米が玄関まで届き、LINE注文も楽</h4>
+          <p>スーパーから5kgのお米を持って帰るのが大変でしたが、送料込みで自宅まで届けてくれるので助かっています。LINEから次回クーポンも届いたのでリピートします。</p>
+          <div class="review-meta">神奈川県横浜市 / 40代・共働き世帯（無洗米5kg購入）</div>
         </div>
-
         <div class="review-card">
-          <div class="review-stars">★★★★☆</div>
-          <div class="review-title">玄米の粒が綺麗で炊きやすいです</div>
-          <p class="review-text">
-            健康のために玄米を注文しました。農家さん直送だけあって粒が揃っていて、浸水時間をしっかり取れば白米モードでもふっくら美味しく炊けました。
-          </p>
-          <div class="review-author">東京都目黒区 / 20代・一人暮らし（玄米5kg購入）</div>
+          <div class="stars">★★★★☆</div>
+          <h4>玄米の粒が綺麗で炊きやすいです</h4>
+          <p>健康のために玄米を注文しました。農家さん直送だけあって粒が揃っていて、浸水時間をしっかり取れば白米モードでもふっくら美味しく炊けました。</p>
+          <div class="review-meta">東京都目黒区 / 20代・一人暮らし（玄米5kg購入）</div>
         </div>
       </div>
     </div>
 
-    <!-- 3. よくある質問（FAQ）セクション -->
+    <!-- よくある質問 -->
     <div class="section-block">
       <h2 class="section-title">よくある質問（FAQ）</h2>
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>Q. 注文してからどのくらいで届きますか？</summary>
+        <details>
+          <summary class="faq-item">Q. 注文してからどのくらいで届きますか？ <span class="faq-toggle">+</span></summary>
           <div class="faq-answer">
-            ご注文確認後、農園にて精米・梱包を行い、通常<strong>3〜5営業日以内</strong>に発送いたします。発送完了時には公式LINE（ご登録者様）またはメールにて追跡番号をお知らせいたします。
+            <p>ご注文確認後、農園にて精米・梱包を行い、通常<strong>3〜5営業日以内</strong>に発送いたします。発送完了時には公式LINE（ご登録者様）またはメールにて追跡番号をお知らせいたします。</p>
           </div>
         </details>
-
-        <details class="faq-item">
-          <summary>Q. お米の美味しい保存方法を教えてください。</summary>
+        <details>
+          <summary class="faq-item">Q. お米の美味しい保存方法を教えてください。 <span class="faq-toggle">+</span></summary>
           <div class="faq-answer">
-            お米は生鮮食品と同じです。直射日光や高温多湿を避け、密閉容器（ジッパー付き保存袋やペットボトルなど）に移し替えて<strong>冷蔵庫の野菜室</strong>で保管いただくと、精米したての美味しさが約1ヶ月長持ちします。
+            <p>お米は生鮮食品と同じです。直射日光や高温多湿を避け、密閉容器（ジッパー付き保存袋やペットボトルなど）に移し替えて<strong>冷蔵庫の野菜室</strong>で保管いただくと、精米したての美味しさが約1ヶ月長持ちします。</p>
           </div>
         </details>
-
-        <details class="faq-item">
-          <summary>Q. 東京・神奈川以外の地域への配送はできますか？</summary>
+        <details>
+          <summary class="faq-item">Q. 東京・神奈川以外の地域への配送はできますか？ <span class="faq-toggle">+</span></summary>
           <div class="faq-answer">
-            現在はパイロット運用期間のため、東京都・神奈川県限定で受付を行っております。順次配送エリアを拡大予定ですので、最新情報は公式LINE・Instagramにてご案内いたします。
+            <p>現在はパイロット運用期間のため、東京都・神奈川県限定で受付を行っております。順次配送エリアを拡大予定ですので、最新情報は公式LINE・Instagramにてご案内いたします。</p>
           </div>
         </details>
-
-        <details class="faq-item">
-          <summary>Q. LINE登録特典のクーポンはどこで使えますか？</summary>
+        <details>
+          <summary class="faq-item">Q. LINE登録特典のクーポンはどこで使えますか？ <span class="faq-toggle">+</span></summary>
           <div class="faq-answer">
-            ご注文完了画面（または公式LINEのメニュー）から友だち追加いただくと、トーク画面にクーポンコードが届きます。次回ご注文時、ショッピングカート内の「クーポンコード入力欄」にご入力ください。
+            <p>ご注文完了画面（または公式LINEのメニュー）から友だち追加いただくと、トーク画面にクーポンコードが届きます。次回ご注文時、ショッピングカート内の「クーポンコード入力欄」にご入力ください。</p>
           </div>
         </details>
       </div>
     </div>
-  </div>
 
-  <section class="sns-section">
-    <h2 style="color: var(--primary); margin-bottom: 8px;">農園の日常や新米情報を配信中！</h2>
-    <p style="color: var(--gray);">公式LINEにご登録いただくと、次回使えるクーポンや収穫情報をお届けします。</p>
-    <div class="sns-buttons">
-      <a href="https://lin.ee/ujJrZKOi" target="_blank" rel="noopener" class="btn-line">
-        LINE友だち追加でリピート特典
-      </a>
-      <a href="https://www.instagram.com/terumasa.yoshida.0510/" target="_blank" rel="noopener" class="btn-insta">
-        Instagramで栽培風景を見る
-      </a>
-    </div>
-  </section>
+    <!-- SNS誘導 -->
+    <section class="sns-section">
+      <p>農園の日常や新米情報を配信中！</p>
+      <p>公式LINEにご登録いただくと、次回使えるクーポンや収穫情報をお届けします。</p>
+      <div class="sns-buttons">
+        <a href="#" class="btn-line">LINE友だち追加でリピート特典</a>
+        <a href="#" class="btn-insta">Instagramで栽培風景を見る</a>
+      </div>
+    </section>
 
+  </main>
+
+  <!-- フッター -->
   <footer>
     <div class="footer-links">
-      <a href="./html/law.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a> |
-      <a href="./html/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a> |
-      <a href="./html/contact.html" target="_blank" rel="noopener">お問い合わせ</a>
+      <a href="html/law.html">特定商取引法に基づく表記</a> | 
+      <a href="html/privacy.html">プライバシーポリシー</a> | 
+      <a href="html/contact.html">お問い合わせ</a>
     </div>
-    <p>&copy; 2026 〇〇農園 / Powered by 株式会社ジョイプランニング（パイロット版デモ）</p>
+    <p>© 2026 〇〇農園 / Powered by 株式会社ジョイプランニング（パイロット版デモ）</p>
   </footer>
 
-  <!-- ==========================================================================
-       【デザイン完全復元】ショッピングカート モーダルウインドウ
-       ========================================================================== -->
+  <!-- ショッピングカート モーダル -->
   <div class="modal-overlay" id="cart-modal" style="display: none;">
     <div class="modal-content" style="max-width: 500px; width: 100%; padding: 24px; background: #fff; border-radius: 8px;">
       <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0ddd5; padding-bottom: 12px; margin-bottom: 16px;">
@@ -217,7 +198,6 @@
         <button type="button" class="close-btn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #333;">&times;</button>
       </div>
 
-      <!-- 商品明細エリア -->
       <div class="cart-item" style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid #e0ddd5;">
         <div>
           <span style="font-weight: bold; font-size: 1.05rem; color: #333;">こだわり農家直送 米 (5kg)</span>
@@ -227,11 +207,9 @@
         </div>
         <div style="text-align: right;">
           <span id="cart-subtotal" style="font-size: 1rem; color: #333;">4,500円</span>
-          <div style="font-size: 0.85rem; color: #d946ef; cursor: pointer; margin-top: 4px; text-decoration: underline; display: none;">削除</div>
         </div>
       </div>
 
-      <!-- 金額の内訳エリア（見本通りの右寄せレイアウト） -->
       <div style="margin-top: 16px; text-align: right; font-size: 0.95rem; color: #333; line-height: 1.8;">
         <div>商品小計：<span id="cart-summary-subtotal">4,500円</span></div>
         <div>配送料：<span id="cart-shipping">無料（0円）</span></div>
@@ -241,26 +219,24 @@
         </div>
       </div>
 
-      <!-- 💡 見本通り完全再現：薄緑背景＆点線枠のクーポン入力欄 -->
+      <!-- クーポン入力（見本デザイン） -->
       <div style="margin-top: 24px; background-color: #f4fbf7; border: 1px dashed #c2ebd0; border-radius: 6px; padding: 16px;">
-        <label style="display: block; font-size: 0.9rem; font-weight: bold; color: #2e5a36; margin-bottom: 8px; display: flex; align-items: center; gap: 4px;">
+        <label style="display: block; font-size: 0.9rem; font-weight: bold; color: #2e5a36; margin-bottom: 8px;">
           🎁 LINE限定クーポンコードをお持ちの方
         </label>
         <div style="display: flex; gap: 8px;">
           <input type="text" id="coupon-code" placeholder="例：KOME300" style="flex: 1; padding: 10px; border: 1px solid #c2ebd0; border-radius: 4px; font-size: 0.95rem; background: #fff;">
           <button type="button" id="apply-coupon-btn" style="background: #06C755; color: white; border: none; padding: 10px 20px; line-height: 1.2; border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer;">適用</button>
-
         </div>
       </div>
 
-      <!-- お届け先情報（パイロット運用エリア） -->
+      <!-- お届け先情報 -->
       <div style="margin-top: 32px;">
-        <h3 style="font-size: 1.1rem; font-weight: bold; color: #2e5a36; margin-bottom: 16px; border-left: 4px solid #d97706; padding-left: 8px; display: flex; align-items: center;">
+        <h3 style="font-size: 1.1rem; font-weight: bold; color: #2e5a36; margin-bottom: 16px; border-left: 4px solid #d97706; padding-left: 8px;">
           お届け先情報（パイロット運用エリア）
         </h3>
-        
-        <div style="margin-bottom: 12px; text-align: left;">
-          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #333;">お名前</label>
+        <div style="margin-bottom: 12px;">
+          <          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px;">お名前</label>
           <input type="text" id="customer-name" placeholder="山田 太郎" style="width: 100%; padding: 10px; border: 1px solid #e0ddd5; border-radius: 4px; font-size: 1rem;">
         </div>
 
@@ -287,8 +263,9 @@
     </div>
   </div>
 
-
+  <!-- コアスクリプトの読み込み -->
   <script src="js/cart.js"></script>
-
 </body>
 </html>
+
+
