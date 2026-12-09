@@ -130,3 +130,24 @@ select, input[type="number"], input[type="text"], input[type="email"] {
 .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
 .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin: 16px 0; }
+
+/* ==========================================================================
+   【完全最終解決】クーポンエリアの横長バランスを見本通り100%完全再現する
+   ========================================================================== */
+/* 1. 親の横並びコンテナの引き伸ばし設定 */
+#apply-coupon-btn {
+  height: 42px !important;       /* 入力欄の高さと綺麗に揃えます */
+  padding: 0 20px !important;    /* 左右に綺麗な余白を作ります */
+  line-height: 42px !important;  /* 文字を縦方向の中央に配置 */
+  border-radius: 6px !important; /* 綺麗な角丸 */
+  flex-shrink: 0 !important;     /* ボタン自体が絶対に縮まないように固定 */
+  margin: 0 !important;          /* 余計なマージンをリセット */
+}
+
+/* 2. 左側の入力欄を右端（ボタンの手前）まで限界いっぱいに広げる指定 */
+#coupon-code {
+  flex: 1 !important;            /* 💡これで白い入力欄が右端までグッと自動で広がります */
+  height: 42px !important;       /* 高さを統一 */
+  margin: 0 !important;          /* 余計なマージンを排除して隙間を詰めます */
+}
+

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【産直】こだわり農家のお米 オンラインストア（パイロット版）</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
 
 </head>
 <body>
@@ -52,7 +52,7 @@
     <h2 class="section-title">商品ラインナップ</h2>
     <div class="product-box">
       <div>
-        <img src="../images/png/publicdomainq-0084788xgfdzl.png" alt="こだわりのお米 5kg" class="product-img" style="object-fit: contain; background-color: #f8fafc; padding: 12px;">
+        <img src="images/png/publicdomainq-0084788xgfdzl.png" alt="こだわりのお米 5kg" class="product-img" style="object-fit: contain; background-color: #f8fafc; padding: 12px;">
         
         <div class="demo-control">
           <strong>⚙️ 【企画検証用デモ切替】価格表示パターン：</strong>
@@ -93,7 +93,7 @@
           <input type="number" id="quantity" value="1" min="1" max="10">
         </div>
 
-        <button class="add-cart-btn" onclick="addToCart()">カートに入れる</button>
+        <button class="add-cart-btn" id="add-to-cart-btn">カートに入れる</button>
       </div>
     </div>
 
@@ -200,65 +200,95 @@
 
   <footer>
     <div class="footer-links">
-      <a href="law.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a> |
-      <a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a> |
-      <a href="contact.html" target="_blank" rel="noopener">お問い合わせ</a>
+      <a href="./html/law.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a> |
+      <a href="./html/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a> |
+      <a href="./html/contact.html" target="_blank" rel="noopener">お問い合わせ</a>
     </div>
     <p>&copy; 2026 〇〇農園 / Powered by 株式会社ジョイプランニング（パイロット版デモ）</p>
   </footer>
 
-  <!-- カート・注文モーダル -->
-  <div class="modal-overlay" id="cartModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>ショッピングカート</h3>
-        <button class="close-btn" onclick="closeCart()">&times;</button>
+  <!-- ==========================================================================
+       【デザイン完全復元】ショッピングカート モーダルウインドウ
+       ========================================================================== -->
+  <div class="modal-overlay" id="cart-modal" style="display: none;">
+    <div class="modal-content" style="max-width: 500px; width: 100%; padding: 24px; background: #fff; border-radius: 8px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0ddd5; padding-bottom: 12px; margin-bottom: 16px;">
+        <h2 style="font-size: 1.4rem; font-weight: bold; color: #333; margin: 0;">ショッピングカート</h2>
+        <button type="button" class="close-btn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #333;">&times;</button>
       </div>
 
-      <div id="cartItemsContainer"></div>
-
-      <!-- クーポン入力エリア -->
-      <div id="couponSection" class="coupon-box" style="display: none;">
-        <label for="couponInput" class="coupon-label">🎁 LINE限定クーポンコードをお持ちの方</label>
-        <div class="coupon-input-group">
-          <input type="text" id="couponInput" placeholder="例：KOME300">
-          <button type="button" class="btn-coupon" onclick="applyCoupon()">適用</button>
+      <!-- 商品明細エリア -->
+      <div class="cart-item" style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid #e0ddd5;">
+        <div>
+          <span style="font-weight: bold; font-size: 1.05rem; color: #333;">こだわり農家直送 米 (5kg)</span>
+          <div style="font-size: 0.85rem; color: #666; margin-top: 4px;">
+            精米方法: <span id="cart-rice-type">白米（標準精米）</span> / 数量: 1箱
+          </div>
         </div>
-        <p id="couponMessage" class="coupon-msg"></p>
+        <div style="text-align: right;">
+          <span id="cart-subtotal" style="font-size: 1rem; color: #333;">4,500円</span>
+          <div style="font-size: 0.85rem; color: #d946ef; cursor: pointer; margin-top: 4px; text-decoration: underline; display: none;">削除</div>
+        </div>
       </div>
 
-      <div id="checkoutForm" style="display: none; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px;">
-        <h4 style="margin-bottom: 12px; color: var(--primary);">お届け先情報（パイロット運用エリア）</h4>
+      <!-- 金額の内訳エリア（見本通りの右寄せレイアウト） -->
+      <div style="margin-top: 16px; text-align: right; font-size: 0.95rem; color: #333; line-height: 1.8;">
+        <div>商品小計：<span id="cart-summary-subtotal">4,500円</span></div>
+        <div>配送料：<span id="cart-shipping">無料（0円）</span></div>
+        <div style="color: #d97706; display: none;" id="discount-row">クーポン割引：<span id="cart-discount">-0円</span></div>
+        <div style="font-size: 1.25rem; font-weight: bold; color: #d97706; margin-top: 8px;">
+          お支払い合計（税込）：<span id="cart-total">4,500円</span>
+        </div>
+      </div>
+
+      <!-- 💡 見本通り完全再現：薄緑背景＆点線枠のクーポン入力欄 -->
+      <div style="margin-top: 24px; background-color: #f4fbf7; border: 1px dashed #c2ebd0; border-radius: 6px; padding: 16px;">
+        <label style="display: block; font-size: 0.9rem; font-weight: bold; color: #2e5a36; margin-bottom: 8px; display: flex; align-items: center; gap: 4px;">
+          🎁 LINE限定クーポンコードをお持ちの方
+        </label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="coupon-code" placeholder="例：KOME300" style="flex: 1; padding: 10px; border: 1px solid #c2ebd0; border-radius: 4px; font-size: 0.95rem; background: #fff;">
+          <button type="button" id="apply-coupon-btn" style="background: #06C755; color: white; border: none; padding: 10px 20px; line-height: 1.2; border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer;">適用</button>
+
+        </div>
+      </div>
+
+      <!-- お届け先情報（パイロット運用エリア） -->
+      <div style="margin-top: 32px;">
+        <h3 style="font-size: 1.1rem; font-weight: bold; color: #2e5a36; margin-bottom: 16px; border-left: 4px solid #d97706; padding-left: 8px; display: flex; align-items: center;">
+          お届け先情報（パイロット運用エリア）
+        </h3>
         
-        <div class="form-group">
-          <label for="custName">お名前</label>
-          <input type="text" id="custName" placeholder="例：山田 太郎">
+        <div style="margin-bottom: 12px; text-align: left;">
+          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #333;">お名前</label>
+          <input type="text" id="customer-name" placeholder="山田 太郎" style="width: 100%; padding: 10px; border: 1px solid #e0ddd5; border-radius: 4px; font-size: 1rem;">
         </div>
 
-        <div class="form-group">
-          <label for="custPref">都道府県（※現在は東京・神奈川のみ対応）</label>
-          <select id="custPref">
+        <div style="margin-bottom: 12px; text-align: left;">
+          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #333;">都道府県（※現在は東京・神奈川のみ対応）</label>
+          <select id="customer-pref" style="width: 100%; padding: 10px; border: 1px solid #e0ddd5; border-radius: 4px; font-size: 1rem; background: white;">
             <option value="東京都">東京都</option>
             <option value="神奈川県">神奈川県</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="custAddr">市区町村・番地</label>
-          <input type="text" id="custAddr" placeholder="例：千代田区神田1-1-1">
+        <div style="margin-bottom: 12px; text-align: left;">
+          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #333;">市区町村・番地</label>
+          <input type="text" id="customer-address" placeholder="中央区銀座1-2-3" style="width: 100%; padding: 10px; border: 1px solid #e0ddd5; border-radius: 4px; font-size: 1rem;">
         </div>
 
-        <div class="form-group">
-          <label for="custEmail">メールアドレス（注文確認用）</label>
-          <input type="email" id="custEmail" placeholder="example@email.com">
+        <div style="margin-bottom: 24px; text-align: left;">
+          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #333;">メールアドレス（注文確認用）</label>
+          <input type="email" id="customer-email" placeholder="yamada@example.com" style="width: 100%; padding: 10px; border: 1px solid #e0ddd5; border-radius: 4px; font-size: 1rem;">
         </div>
 
-        <button class="add-cart-btn" onclick="submitOrder()">注文を確定する（デモ決済）</button>
+        <button type="button" id="checkout-btn" class="add-cart-btn" style="width: 100%; background: #d97706; color: white; border: none; padding: 14px; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: opacity 0.2s;">注文を確定する（デモ決済）</button>
       </div>
     </div>
   </div>
 
-  <script src="../js/cart.js"></script>
+
+  <script src="js/cart.js"></script>
 
 </body>
 </html>

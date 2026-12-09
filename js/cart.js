@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. DOM要素の取得
   const elements = {
-    patternA: document.getElementById('pattern-a'), // ラジオボタン想定
-    patternB: document.getElementById('pattern-b'), // ラジオボタン想定
+    patternA: document.getElementById('pattern-a'), 
+    patternB: document.getElementById('pattern-b'), 
     priceDisplay: document.getElementById('product-price-display'),
     riceTypeSelect: document.getElementById('rice-type'),
     quantityInput: document.getElementById('quantity'),
@@ -26,8 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     couponInput: document.getElementById('coupon-code'),
     applyCouponBtn: document.getElementById('apply-coupon-btn'),
     subtotalDisplay: document.getElementById('cart-subtotal'),
+    summarySubtotal: document.getElementById('cart-summary-subtotal'),
     shippingDisplay: document.getElementById('cart-shipping'),
     discountDisplay: document.getElementById('cart-discount'),
+    discountRow: document.getElementById('discount-row'),
     totalDisplay: document.getElementById('cart-total'),
     checkoutBtn: document.getElementById('checkout-btn'),
     // お届け先
@@ -74,11 +76,25 @@ document.addEventListener('DOMContentLoaded', () => {
     state.discount = discountAmount;
     const finalTotal = itemSubtotal + state.shippingFee - state.discount;
 
-    // 画面表示への反映（要素が存在する場合のみ）
-    if (elements.subtotalDisplay) elements.subtotalDisplay.textContent = `¥${itemSubtotal.toLocaleString()}`;
-    if (elements.shippingDisplay) elements.shippingDisplay.textContent = state.shippingFee === 0 ? '無料' : `¥${state.shippingFee.toLocaleString()}`;
-    if (elements.discountDisplay) elements.discountDisplay.textContent = `-¥${state.discount.toLocaleString()}`;
-    if (elements.totalDisplay) elements.totalDisplay.textContent = `¥${finalTotal.toLocaleString()}`;
+    // 画面表示への反映（要素が存在する場合のみ書き換え）
+    if (elements.subtotalDisplay) elements.subtotalDisplay.textContent = `${itemSubtotal.toLocaleString()}円`;
+    if (elements.summarySubtotal) elements.summarySubtotal.textContent = `${itemSubtotal.toLocaleString()}円`;
+    if (elements.shippingDisplay) elements.shippingDisplay.textContent = state.shippingFee === 0 ? '無料（0円）' : `${state.shippingFee.toLocaleString()}円`;
+    
+    // 💡 タイポを完全に修正（重複していた style. を一つに削除しました）
+    if (elements.discountDisplay && elements.discountRow) {
+      if (state.discount > 0) {
+        elements.discountDisplay.textContent = `-${state.discount.toLocaleString()}円`;
+        elements.discountRow.style.display = 'block'; 
+      } else {
+        elements.discountRow.style.display = 'none';
+      }
+    }
+    if (elements.totalDisplay) elements.totalDisplay.textContent = `${finalTotal.toLocaleString()}円`;
+    
+    // モーダル内の選択テキスト同期
+    const modalRiceText = document.getElementById('cart-rice-type');
+    if (modalRiceText) modalRiceText.textContent = state.selectedRiceType;
   }
 
   function applyCoupon() {
@@ -124,8 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // セッションに保存
     sessionStorage.setItem('demoOrder', JSON.stringify(orderData));
     
-    // サンクスページへ遷移
-    window.location.href = 'thanks.html';
+    // 外出したindex.htmlから見たthanks.htmlの正しい場所を指定
+    window.location.href = 'html/thanks.html';
   }
 
   // 6. サンクスページ（thanks.html）での注文データ復元表示
@@ -135,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const order = JSON.parse(rawData);
     
-    // thanks.html 内の明細表示エリアを書き換える
     const targetIds = {
       'summary-id': order.orderId,
       'summary-rice': order.riceType,
@@ -163,9 +178,37 @@ document.addEventListener('DOMContentLoaded', () => {
       renderPrice();
     });
   }
+  if (elements.riceTypeSelect) {
+    elements.riceTypeSelect.addEventListener('change', (e) => {
+      state.selectedRiceType = e.target.value;
+      calculateCart();
+    });
+  }
 
   if (elements.applyCouponBtn) elements.applyCouponBtn.addEventListener('click', applyCoupon);
   if (elements.checkoutBtn) elements.checkoutBtn.addEventListener('click', submitOrder);
+
+  // 「カートに入れる」ボタンを押したときに、カートの窓（モーダル）を開く処理
+  if (elements.addToCartBtn) {
+    elements.addToCartBtn.addEventListener('click', () => {
+      const modal = document.getElementById('cart-modal') || document.querySelector('.modal-overlay');
+      if (modal) {
+        calculateCart(); // 最新の選択状態をモーダルに同期
+        modal.style.display = 'flex';
+      }
+    });
+  }
+
+  // カートモーダル内の「×（閉じる）」ボタンを押したときに、窓を閉じる処理
+  const closeBtn = document.querySelector('.close-btn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      const modal = document.getElementById('cart-modal') || document.querySelector('.modal-overlay');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    });
+  }
 
   // 8. ページの初期化（どちらの画面か判定）
   if (document.getElementById('summary-total')) {
