@@ -83,21 +83,81 @@ body:not(:has(textarea)):not(:has(.legal-table)) .container {
 .feature-card h3 { font-size: 1.1rem !important; margin-bottom: 8px !important; color: var(--primary) !important; text-align: center !important; }
 .feature-card p { font-size: 0.9rem !important; color: var(--gray) !important; text-align: center !important; }
 
-/* 商品ラインナップ */
+/* ==========================================================================
+   【最新決定版】商品ラインナップエリア（左右5:5等幅・デモパネル完全適合）
+   ========================================================================== */
 .product-box {
   background: var(--white) !important;
   border-radius: 12px !important;
   border: 1px solid var(--border) !important;
   padding: 32px !important;
+  max-width: 1000px !important;
+  width: 100% !important;
   display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 32px !important;
+  grid-template-columns: 1fr 1fr !important; /* 💡 左右を美しく5:5の等幅に広げます */
+  gap: 40px !important;
   align-items: start !important;
+  margin: 0 auto 40px auto !important;
+  box-sizing: border-box !important;
 }
 
-@media (max-width: 768px) { .product-box { grid-template-columns: 1fr !important; } }
+@media (max-width: 768px) { 
+  .product-box { grid-template-columns: 1fr !important; } 
+}
 
-.product-img { width: 100% !important; border-radius: 8px !important; aspect-ratio: 4/3 !important; object-fit: cover !important; background-color: #eee !important; }
+/* 左側の画像とデモパネルの大枠 */
+.product-left {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+/* お米の画像が切れるのを防ぎ、全体を綺麗に収めます */
+.product-img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+}
+
+/* デモ切替パネルの横幅を上の画像とパチッと綺麗に揃えます */
+.demo-control {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px dashed #cccccc !important;
+  background-color: #f9f9f9 !important;
+  border-radius: 6px !important;
+  padding: 16px !important;
+  text-align: left !important;
+}
+
+/* 💡 デモ切替の「⚙ 歯車」を含む文字のフォントや色を見本通りくっきり装飾 */
+.demo-control strong {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif !important;
+  color: #2e5a36 !important; /* 歯車と文字を農園の美しい深緑にして目立たせます */
+  font-size: 0.9rem !important;
+  display: block !important;
+  margin-bottom: 8px !important;
+}
+
+.demo-control label {
+  display: block !important;
+  margin: 6px 0 !important;
+  font-size: 0.85rem !important;
+  color: #444444 !important;
+  cursor: pointer !important;
+}
+
+/* 右側の入力欄エリアが縮むのを防ぎ、100%の幅に広げます */
+.product-details {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
 .product-badge { display: inline-block !important; background: #e6f4ea !important; color: var(--primary) !important; font-size: 0.8rem !important; font-weight: bold !important; padding: 4px 10px !important; border-radius: 4px !important; margin-bottom: 8px !important; }
 .product-title { font-size: 1.5rem !important; margin-bottom: 12px !important; text-align: left !important; }
 .price-area { background: var(--bg) !important; padding: 16px !important; border-radius: 8px !important; margin-bottom: 20px !important; text-align: left !important; }
@@ -107,13 +167,18 @@ body:not(:has(textarea)):not(:has(.legal-table)) .container {
 .form-group { margin-bottom: 16px !important; text-align: left !important; }
 .form-group label { display: block !important; font-weight: bold !important; font-size: 0.9rem !important; margin-bottom: 6px !important; }
 
+.form-group input,
+.form-group select {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  height: 42px !important; /* 見本と同じスマートな高さに固定 */
+}
+
 .add-cart-btn {
   width: 100% !important; background-color: var(--accent) !important; color: var(--white) !important; border: none !important; padding: 16px !important; font-size: 1.1rem !important; font-weight: bold !important; border-radius: 8px !important; cursor: pointer !important; transition: opacity 0.2s !important; margin-top: 8px !important;
 }
 .add-cart-btn:hover { opacity: 0.9 !important; }
-
-.demo-control { margin-top: 20px !important; padding: 12px !important; border: 1px dashed #999 !important; background-color: #f4f4f4 !important; border-radius: 6px !important; font-size: 0.85rem !important; text-align: left !important; }
-.demo-control label { display: block !important; margin-top: 6px !important; cursor: pointer !important; }
 
 /* ==========================================================================
    2. 生産者紹介セクション（farmer-card）の復元
@@ -207,16 +272,17 @@ body:not(:has(textarea)):not(:has(.legal-table)) .container {
 .faq-answer, .faq-content, .faq-item + div, details div, .faq-answer p {
   background: #ffffff !important;
   font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif !important;
+  /* 💡 ここから続きをそのまま貼り付けます */
   font-size: 0.9rem !important;
   color: #444444 !important;
-  line-height: 1.7 !important;            /* ゆったりとした心地よい改行幅に固定 */
-  padding: 12px 20px 20px !important;    /* 内側の余白を綺麗に確保 */
+  line-height: 1.7 !important;
+  padding: 12px 20px 20px !important;
   border-left: 1px solid var(--border) !important;
   border-right: 1px solid var(--border) !important;
   border-bottom: 1px solid var(--border) !important;
   border-radius: 0 0 6px 6px !important;
   text-align: left !important;
-  font-weight: normal !important;        /* 文字を細くして読みやすく */
+  font-weight: normal !important;
 }
 
 /* ==========================================================================
@@ -238,7 +304,6 @@ body:not(:has(textarea)):not(:has(.legal-table)) .container {
 .sns-buttons {
   display: flex !important;
   justify-content: center !important;
-/* 💡 ここから続きをそのまま貼り付けます */
   gap: 16px !important;
   flex-wrap: wrap !important;
   margin-top: 20px !important;
@@ -268,11 +333,11 @@ body:not(:has(textarea)):not(:has(.legal-table)) .container {
    【ヘッダー完全復元】カートボタンのデザインを見本通りに固定する
    ========================================================================== */
 .cart-btn, #header-cart-btn {
-  background-color: var(--primary, #2e5a36) !important; /* 💡美しい深い緑色 */
+  background-color: var(--primary, #2e5a36) !important;
   color: var(--white, #ffffff) !important;
   border: none !important;
   padding: 8px 16px !important;
-  border-radius: 20px !important;                       /* 💡見本通りの綺麗な角丸丸型 */
+  border-radius: 20px !important;
   font-weight: bold !important;
   font-size: 0.9rem !important;
   cursor: pointer !important;
@@ -284,9 +349,8 @@ body:not(:has(textarea)):not(:has(.legal-table)) .container {
   -webkit-appearance: none !important;
 }
 
-/* カート内のオレンジ色の「0」バッジの装飾 */
 .cart-badge {
-  background-color: var(--accent, #d97706) !important;  /* 💡鮮やかな黄金オレンジ色 */
+  background-color: var(--accent, #d97706) !important;
   color: var(--white, #ffffff) !important;
   font-size: 0.75rem !important;
   font-weight: bold !important;
@@ -309,11 +373,11 @@ header {
 }
 
 .header-inner {
-  max-width: 1000px !important; /* 全体のコンテンツ幅と揃えます */
+  max-width: 1000px !important;
   margin: 0 auto !important;
   padding: 16px 20px !important;
   display: flex !important;
-  justify-content: space-between !important; /* 💡ロゴを左端、ボタンを右端に配置 */
+  justify-content: space-between !important;
   align-items: center !important;
   width: 100% !important;
 }
@@ -321,41 +385,37 @@ header {
 /* ==========================================================================
    【生産者紹介完全復元】丸枠アバターの拡大と薄緑ラベル装飾の復活
    ========================================================================== */
-/* 1. 丸枠アバター自体の配置バランスを適正化（縦に潰れるのを防止） */
 .farmer-avatar, .producer-avatar {
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
   align-items: center !important;
-  font-size: 1.1rem !important;        /* 文字サイズ */
+  font-size: 1.1rem !important;
   line-height: 1.4 !important;
   font-weight: bold !important;
   color: #111111 !important;
   background-color: #f4fbf7 !important;
 }
 
-/* 2. 丸枠内の絵（絵文字やイラスト部分）だけを大きく引き伸ばす指示 */
 .farmer-avatar::before,
 .producer-avatar::before {
-  font-size: 2.8rem !important;        /* 💡絵文字（イラスト）をしっかりと大きく表示 */
+  font-size: 2.8rem !important;
   margin-bottom: 4px !important;
   line-height: 1 !important;
 }
 
-/* 3. 「〇〇農園 3代目園主」の背景にある、見本通りの美しい薄緑色の角丸座布団ラベル */
 .farmer-info h3, .producer-info h3 {
   display: inline-block !important;
-  background-color: #e6f4ea !important; /* 💡見本通りの優しい薄緑色の背景 */
+  background-color: #e6f4ea !important;
   color: var(--primary, #2e5a36) !important;
   font-size: 0.85rem !important;
   font-weight: bold !important;
   padding: 4px 12px !important;
-  border-radius: 4px !important;        /* 綺麗な角丸 */
+  border-radius: 4px !important;
   margin-bottom: 12px !important;
   margin-top: 0 !important;
 }
 
-/* 4. メインキャッチコピーのフォント太さと文字サイズを調整 */
 .farmer-info h4, .producer-info h4 {
   font-size: 1.3rem !important;
   font-weight: bold !important;
@@ -368,36 +428,33 @@ header {
 /* ==========================================================================
    【生産者アバター完全最終決着】目標の薄緑背景・配置・文字色を100%再現
    ========================================================================== */
-/* 1. 丸枠（div）自体の背景を薄緑にし、線の色とサイズを見本に完全適合 */
 .section-block .farmer-card .farmer-avatar,
 .farmer-card .farmer-avatar {
-  background: #f4fbf7 !important;              /* 💡背景を確実に優しい薄緑色にします */
+  background: #f4fbf7 !important;
   background-color: #f4fbf7 !important;
-  border: 3px solid #2e5a36 !important;        /* 丸枠の線を美しい深緑色に */
+  border: 3px solid #2e5a36 !important;
   width: 120px !important;
   height: 120px !important;
   border-radius: 50% !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: flex-start !important;      /* 上詰めの配置にします */
+  justify-content: flex-start !important;
   align-items: center !important;
-  padding-top: 14px !important;                 /* イラストを円の上のほうへ配置する余白 */
+  padding-top: 14px !important;
   box-sizing: border-box !important;
 }
 
-/* 2. 上側の大きなイラスト（絵文字） */
 .avatar-emoji {
-  font-size: 3.2rem !important;                /* おじさんの絵をグッと大きく表示 */
+  font-size: 3.2rem !important;
   line-height: 1 !important;
   margin-bottom: 2px !important;
   display: block !important;
 }
 
-/* 3. 下側のスマートなテキスト */
 .avatar-text {
-  font-size: 0.85rem !important;               /* 文字サイズを見本通りに小さく調整 */
+  font-size: 0.85rem !important;
   font-weight: bold !important;
-  color: #2e5a36 !important;                   /* 💡文字色を目標通りの綺麗な深緑色に固定 */
+  color: #2e5a36 !important;
   line-height: 1.2 !important;
   display: block !important;
   white-space: nowrap !important;
@@ -409,7 +466,6 @@ header {
 .section-block .farmer-card .farmer-avatar,
 .farmer-card .farmer-avatar,
 div.farmer-avatar {
-  /* 💡 2枚目の背景色「#e6f4ea」と完全に同じカラーコードへ修正し、統一感を出します */
   background: #e6f4ea !important;
   background-color: #e6f4ea !important;
   border: 3px solid #2e5a36 !important;
@@ -418,7 +474,6 @@ div.farmer-avatar {
 /* ==========================================================================
    【FAQデザイン完全最終決着】点線幅・プラスマイナス自動切替・領域の広さを100%適合
    ========================================================================== */
-/* 1. アコーディオンの大枠（details）を優しい薄グレーの角丸カードにします */
 .faq-list details {
   border: 1px solid #e0ddd5 !important;
   border-radius: 8px !important;
@@ -429,56 +484,51 @@ div.farmer-avatar {
   box-sizing: border-box !important;
 }
 
-/* 2. 質問（summary）エリアの余白を見本通りに少し狭くし、直書きの「+」テキストを消去します */
 .faq-list details summary {
   background: transparent !important;
   border: none !important;
-  padding: 14px 20px !important; /* 💡余白を狭めてQA領域の広さを見本に適合 */
+  padding: 14px 20px !important;
   margin: 0 !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
   cursor: pointer !important;
-  list-style: none !important; /* 標準の三角矢印を消します */
+  list-style: none !important;
 }
 .faq-list details summary::-webkit-details-marker {
   display: none !important;
 }
 
-/* 3. 元の直書きの「+」テキストの文字色を透明にして見えなくします */
-.faq-toggle, 
+.faq-toggle,
 .faq-list details summary span:last-child {
   color: transparent !important;
   font-size: 0 !important;
   position: relative !important;
 }
 
-/* 4. 💡【自動切替】CSSの力で、閉じている時は「＋」、開いている時は「ー」を右端に生成します */
 .faq-list details summary::after {
   content: "＋" !important;
-  color: #2e5a36 !important; /* 農園の深い緑色 */
+  color: #2e5a36 !important;
   font-size: 1.1rem !important;
   font-weight: bold !important;
   display: inline-block !important;
 }
 .faq-list details[open] summary::after {
-  content: "－" !important; /* 💡開いたら自動で「ー」に切り替わります */
+  content: "－" !important;
 }
 
-/* 5. 答え（div / p）エリア：見本通り点線の横幅を入力文字幅にパチッと揃えます */
-.faq-answer, 
+.faq-answer,
 .faq-list details div,
 .faq-list details p {
   background: transparent !important;
   border: none !important;
-  padding: 0 20px 14px 20px !important; /* 上下の余白を狭めてタイトにします */
+  padding: 0 20px 14px 20px !important;
   margin: 0 !important;
 }
 
-/* 💡 点線がはみ出さないよう、答えの内側のテキストエリアの「真上」だけに点線を敷きます */
 .faq-answer p,
 .faq-list details div p {
-  border-top: 1px dashed #e0ddd5 !important; /* 💡これで文字の長さにぴったり揃った点線になります */
+  border-top: 1px dashed #e0ddd5 !important;
   padding-top: 12px !important;
   margin-top: 0 !important;
 }
@@ -494,20 +544,19 @@ div.farmer-avatar {
   width: 100% !important;
   height: 100% !important;
   background: rgba(0, 0, 0, 0.5) !important;
-  z-index: 9999 !important; /* 一番手前に表示 */
+  z-index: 9999 !important;
   justify-content: center;
   align-items: center;
   padding: 20px !important;
   box-sizing: border-box !important;
 }
 
-.modal-content, 
+.modal-content,
 #cart-modal > div {
   max-width: 500px !important;
   width: 100% !important;
-  /* 💡 画面の高さの85%を限界値にし、それを超えたら自動でスクロールバーを出します */
   max-height: 85vh !important;
-  overflow-y: auto !important;   /* 💡これで縦スクロールが100%有効になります */
+  overflow-y: auto !important;
   background: #ffffff !important;
   border-radius: 8px !important;
   padding: 24px !important;
@@ -515,7 +564,21 @@ div.farmer-avatar {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
 }
 
-
-
-
-
+/* ==========================================================================
+   【商品画像デザイン完全復元】古いstyle.cssの干渉をねじ伏せて見本通りに固定
+   ========================================================================== */
+.product-box .product-left .product-img,
+.product-box .product-img,
+img.product-img {
+  /* 💡 3枚目の画面で邪魔をしていた比率とカバー設定を完全に上書きリセットします */
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  
+  /* 💡 2枚目の見本通りの美しい「グレーの囲み枠」と「内側の余白」を強制指定します */
+  width: 100% !important;
+  height: 295px !important;                     /* 見本の検証画面に写っている正解の縦幅 */
+  background-color: #f8fafc !important;         /* 見本通りの優しい薄グレーの背景色 */
+  padding: 12px !important;                     /* 画像のまわりの綺麗な隙間（余白） */
+  border-radius: 8px !important;                /* 綺麗な角丸 */
+  box-sizing: border-box !important;
+}

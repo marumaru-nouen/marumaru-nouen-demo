@@ -91,9 +91,8 @@ footer {
    ========================================================================== */
 
 /* 💡 1枚目の検証画面に映っている「.legal-box」や「.contact-box」だけを、2枚目の美しい白いカード型枠に指定します */
-.legal-box, .contact-box, .privacy-box, .legal-page,
-div[class*="-box"] {
-  max-width: 720px !important; /* 2枚目のスマートな横幅に調整 */
+.legal-box, .contact-box, .privacy-box, .legal-page, .law-box {
+  max-width: 720px !important;
   margin: 20px auto !important;
   padding: 40px 32px !important; 
   background-color: var(--white) !important; /* 💡 2枚目通りの綺麗な白カード */
@@ -228,3 +227,5 @@ textarea {
 .legal-box button[type="submit"]:hover, .contact-box button:hover, div[class*="-box"] button:hover { 
   opacity: 0.9 !important;
 }
+
+

@@ -56,21 +56,24 @@
     <!-- 商品ラインナップ -->
     <h2 class="section-title">商品ラインナップ</h2>
     <div class="product-box">
+      
+      <!-- 左側：画像とデモ切替パネル -->
       <div class="product-left">
         <img src="images/png/publicdomainq-0084788xgfdzl.png" alt="こだわりのお米 5kg" class="product-img">
         
         <!-- A/Bテスト検証デモ切り替えパネル -->
         <div class="demo-control">
-          <strong>⚙ 【企画検証用デモ切替】価格表示パターン：</strong>
+          <strong>⚙️ 【企画検証用デモ切替】価格表示パターン：</strong>
           <label><input type="radio" name="pattern-toggle" id="pattern-a" checked> パターンA：送料込み 4,500円（基本案）</label>
           <label><input type="radio" name="pattern-toggle" id="pattern-b"> パターンB：送料別 3,500円＋送料1,200円（検討案）</label>
         </div>
       </div>
       
+      <!-- 右側：商品詳細と購入フォーム（※styleの干渉を完全に全消去しました） -->
       <div class="product-details">
         <div class="product-badge">東京・神奈川限定 パイロット販売</div>
         <h3 class="product-title">【令和8年産】こだわり農家直送米（5kg）</h3>
-        <p style="font-size: 0.9rem; color: #666; margin-bottom: 16px; text-align: left;">甘みと粘りのバランスが絶妙な自信作です。まずはお試しいただきやすい5kg（1箱）サイズでご用意しました。</p>
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 16px; text-align: left; font-family: sans-serif;">甘みと粘りのバランスが絶妙な自信作です。まずはお試しいただきやすい5kg（1箱）サイズでご用意しました。</p>
         
         <div class="price-area">
           <span class="price-main" id="product-price-display">4,500円 (税込)</span>
@@ -93,7 +96,9 @@
 
         <button type="button" class="add-cart-btn" id="add-to-cart-btn">カートに入れる</button>
       </div>
+
     </div>
+
 
     <!-- 生産者紹介 -->
     <div class="section-block">
@@ -236,7 +241,7 @@
           お届け先情報（パイロット運用エリア）
         </h3>
         <div style="margin-bottom: 12px;">
-          <          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px;">お名前</label>
+          <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 6px;">お名前</label>
           <input type="text" id="customer-name" placeholder="山田 太郎" style="width: 100%; padding: 10px; border: 1px solid #e0ddd5; border-radius: 4px; font-size: 1rem;">
         </div>
 
