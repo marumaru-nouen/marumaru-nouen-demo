@@ -483,6 +483,39 @@ div.farmer-avatar {
   margin-top: 0 !important;
 }
 
+/* ==========================================================================
+   【カートスクリプト完全解決】ポップアップを縦スクロール可能にして確定ボタンを出す
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  z-index: 9999 !important; /* 一番手前に表示 */
+  justify-content: center;
+  align-items: center;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.modal-content, 
+#cart-modal > div {
+  max-width: 500px !important;
+  width: 100% !important;
+  /* 💡 画面の高さの85%を限界値にし、それを超えたら自動でスクロールバーを出します */
+  max-height: 85vh !important;
+  overflow-y: auto !important;   /* 💡これで縦スクロールが100%有効になります */
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+
 
 
 
